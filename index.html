@@ -1,0 +1,2177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>КриптоКит — Зоны Поддержки и Сопротивления</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg-primary: #c4a265;
+  --bg-secondary: #b8955a;
+  --bg-card: #faf3e0;
+  --bg-card-hover: #fff8f0;
+  --border: #d4c4a0;
+  --border-accent: rgba(184,134,11,0.2);
+  --text-primary: #2c1810;
+  --text-secondary: #5c4033;
+  --text-muted: #8b6b4a;
+  --accent: #b8860b;
+  --accent-dim: rgba(184,134,11,0.12);
+  --green: #2d7a3a;
+  --green-dim: rgba(45,122,58,0.12);
+  --red: #c0392b;
+  --red-dim: rgba(192,57,43,0.12);
+  --orange: #d4790e;
+  --orange-dim: rgba(212,121,14,0.12);
+  --purple: #7b4ea3;
+  --purple-dim: rgba(123,78,163,0.12);
+  --support: #00d4aa;
+  --resistance: #ff5252;
+  --candle-green: #00c853;
+  --candle-red: #ff3b3b;
+
+  /* Depth system — warm shadows */
+  --shadow-sm: 0 1px 3px rgba(80,50,20,0.15), 0 4px 8px rgba(80,50,20,0.1);
+  --shadow-md: 0 2px 6px rgba(80,50,20,0.15), 0 8px 16px rgba(80,50,20,0.1), 0 16px 32px rgba(80,50,20,0.06);
+  --shadow-lg: 0 4px 8px rgba(80,50,20,0.18), 0 12px 24px rgba(80,50,20,0.12), 0 24px 48px rgba(80,50,20,0.08);
+  --shadow-glow: none;
+
+  /* Surface gradients */
+  --surface-1: linear-gradient(135deg, #faf3e0, #f5edda);
+  --surface-2: linear-gradient(135deg, #faf3e0, #f5edda);
+  --surface-elevated: linear-gradient(180deg, #fff8f0, #faf3e0);
+
+  /* Pin colors */
+  --pin-red: #d63031;
+  --pin-blue: #2980b9;
+  --pin-green: #27ae60;
+  --pin-yellow: #f1c40f;
+  --pin-purple: #8e44ad;
+
+  /* Tape & sticky */
+  --tape: rgba(255,255,240,0.55);
+  --sticky-yellow: #fff9c4;
+  --sticky-orange: #ffe0b2;
+  --sticky-pink: #ffcdd2;
+
+  /* Accent transparencies */
+  --accent-glow-5: rgba(184,134,11,0.05);
+  --accent-glow-8: rgba(184,134,11,0.08);
+  --accent-glow-12: rgba(184,134,11,0.12);
+  --accent-glow-20: rgba(184,134,11,0.20);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background:
+    repeating-linear-gradient(0deg, rgba(120,80,30,0.03) 0px, transparent 1px, transparent 4px),
+    repeating-linear-gradient(90deg, rgba(120,80,30,0.03) 0px, transparent 1px, transparent 4px),
+    radial-gradient(ellipse 600px 400px at 20% 30%, rgba(180,140,60,0.15) 0%, transparent 70%),
+    radial-gradient(ellipse 500px 350px at 80% 70%, rgba(160,120,50,0.12) 0%, transparent 70%),
+    linear-gradient(165deg, #c4a265 0%, #b8955a 30%, #c9aa6e 60%, #b08d50 100%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #a0845a; }
+::-webkit-scrollbar-thumb { background: #7a6040; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #5c4830; }
+
+/* ===== WHALE MASCOT SVG ===== */
+.whale-mascot {
+  width: 96px;
+  height: 96px;
+  margin: 0;
+  opacity: 0.82;
+  animation: none;
+  filter: sepia(0.6) saturate(0.55) hue-rotate(340deg) brightness(0.86) contrast(1.08);
+  mix-blend-mode: multiply;
+}
+
+.hero-mascot-engrave {
+  width: 176px;
+  height: 120px;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 0.2s;
+}
+
+.hero-mascot-engrave::before {
+  content: '';
+  position: absolute;
+  inset: 14px 10px;
+  border-radius: 18px;
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.42),
+    inset -1px -1px 0 rgba(118, 88, 52, 0.25);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.hero-mascot-engrave::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: radial-gradient(ellipse at 50% 48%, rgba(255,255,255,0.18) 0%, transparent 70%);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.hero-mascot-engrave .whale-mascot [stroke] { stroke: #8b6e4b !important; }
+.hero-mascot-engrave .whale-mascot [fill="#c9b08a"] { fill: #cdb591 !important; }
+.hero-mascot-engrave .whale-mascot [fill="#d8c3a1"] { fill: #d7c39f !important; }
+.hero-mascot-engrave .whale-mascot [fill="#8e6f4d"] { fill: #8f734f !important; }
+
+.whale-mascot-small {
+  width: 28px;
+  height: 28px;
+}
+
+.whale-mascot-footer {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 1rem;
+  opacity: 0.65;
+  filter: sepia(0.9) saturate(0.55) hue-rotate(338deg) brightness(0.75);
+  mix-blend-mode: multiply;
+}
+
+.footer .whale-mascot-footer [stroke="#00d4aa"] { stroke: #7f6241 !important; }
+.footer .whale-mascot-footer [fill="#00d4aa"] { fill: #8a6b46 !important; }
+.footer .whale-mascot-footer [fill="#000"] { fill: #d2bd96 !important; }
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  display: none;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(180deg, transparent 0px, transparent 28px, rgba(180,160,120,0.1) 28px, rgba(180,160,120,0.1) 29px);
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.hero {
+  background: var(--bg-card);
+  max-width: 900px;
+  margin: 2rem auto;
+  border-radius: 4px;
+  box-shadow: var(--shadow-lg);
+  min-height: auto;
+  padding: 4rem 2rem 3rem;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  background: transparent;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  font-family: 'Caveat', cursive;
+  font-size: 1rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.05em;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 0.4s;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 6vw, 4.2rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  margin-bottom: 1.5rem;
+  position: relative;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 0.5s;
+  color: var(--text-primary);
+}
+
+.hero h1 span {
+  color: var(--accent);
+  text-decoration: wavy underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+}
+
+.hero-sub {
+  font-size: clamp(0.95rem, 2vw, 1.1rem);
+  color: var(--text-secondary);
+  max-width: 550px;
+  font-weight: 400;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 0.7s;
+}
+
+.hero-chart {
+  margin-top: 3rem;
+  position: relative;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 0.9s;
+}
+
+.scroll-indicator {
+  position: relative;
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 0.65rem;
+  font-family: 'Caveat', cursive;
+  letter-spacing: 0.1em;
+  animation: bounce 2s ease infinite;
+}
+
+.scroll-indicator svg { width: 16px; height: 16px; stroke: var(--text-muted); }
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(6px); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== NAV ===== */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(180,140,80,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 3px solid #8b6b4a;
+  box-shadow: 0 4px 12px rgba(80,50,20,0.2);
+  padding: 0 2rem;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.nav.visible { opacity: 1; }
+
+.nav-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-inner::-webkit-scrollbar { display: none; }
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px 12px 0;
+  border-right: 1px solid rgba(100,70,30,0.2);
+  margin-right: 4px;
+  flex-shrink: 0;
+}
+
+.nav-brand-text {
+  font-family: 'Caveat', cursive;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #2c1810;
+  letter-spacing: 0.02em;
+}
+
+.nav a {
+  color: #5c4033;
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 14px 14px;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.02em;
+}
+.nav a:hover, .nav a.active {
+  color: #2c1810;
+  background: rgba(250,243,224,0.6);
+  border-bottom-color: var(--accent);
+}
+
+/* ===== SECTIONS ===== */
+.section {
+  max-width: 820px;
+  margin: 2.5rem auto;
+  padding: 3rem 2.5rem 3.5rem;
+  background: var(--bg-card);
+  border-radius: 2px;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+.section::before {
+  content: '';
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3), inset 0 -2px 3px rgba(0,0,0,0.2);
+  z-index: 2;
+  pointer-events: none;
+}
+.section.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.section:nth-child(odd) {
+  transform: translateY(30px) rotate(-0.3deg);
+}
+.section:nth-child(even) {
+  transform: translateY(30px) rotate(0.2deg);
+}
+.section.in-view:nth-child(odd) {
+  transform: translateY(0) rotate(-0.3deg);
+}
+.section.in-view:nth-child(even) {
+  transform: translateY(0) rotate(0.2deg);
+}
+
+#examples.section {
+  max-width: 980px;
+}
+
+#theory::before {
+  background: radial-gradient(circle at 35% 35%, #5dade2, #2980b9 50%, #1a5276 100%);
+}
+#how-to::before {
+  background: radial-gradient(circle at 35% 35%, #58d68d, #27ae60 50%, #1a7a3a 100%);
+}
+#examples::before {
+  background: radial-gradient(circle at 35% 35%, #f7dc6f, #f1c40f 50%, #b7950b 100%);
+}
+#mistakes::before {
+  background: radial-gradient(circle at 35% 35%, #ec7063, #d63031 50%, #a02020 100%);
+}
+#summary::before {
+  background: radial-gradient(circle at 35% 35%, #bb8fce, #8e44ad 50%, #6c3483 100%);
+}
+
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-label::before {
+  content: '';
+  width: 24px; height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+}
+
+.section h2 {
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.5rem;
+  line-height: 1.15;
+}
+
+.section p {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  margin-bottom: 1.25rem;
+  font-weight: 400;
+}
+
+.section p strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* Highlight box */
+.highlight-box {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+  padding: 1.25rem 1.5rem;
+  margin: 1.5rem 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+}
+.highlight-box::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 120px; height: 120px;
+  background: radial-gradient(circle, var(--accent-glow-8) 0%, transparent 70%);
+  pointer-events: none;
+}
+.highlight-box.warning {
+  border-left-color: var(--orange);
+}
+.highlight-box.warning::before {
+  background: radial-gradient(circle, var(--orange-dim) 0%, transparent 70%);
+}
+.highlight-box.danger {
+  border-left-color: var(--red);
+}
+.highlight-box.danger::before {
+  background: radial-gradient(circle, var(--red-dim) 0%, transparent 70%);
+}
+
+.highlight-box strong {
+  color: var(--text-primary);
+}
+
+/* Chart containers */
+.chart-container {
+  background: var(--surface-1);
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 6px;
+  padding: 1.5rem;
+  margin: 2rem 0;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  transition: border-color 0.3s;
+}
+.chart-container:hover {
+  border-color: rgba(0, 212, 170, 0.1);
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+
+.chart-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+.chart-legend {
+  display: flex;
+  gap: 16px;
+  font-size: 0.7rem;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+}
+
+.legend-dot {
+  width: 8px; height: 3px;
+  border-radius: 1px;
+}
+
+canvas { display: block; width: 100%; height: auto; }
+
+#heroCanvas { height: 220px; }
+#theoryChart { height: 300px; }
+#howToChart { height: 320px; }
+#trade1Chart { height: 260px; }
+#trade1RealShot { height: auto; }
+#trade2Chart { height: 260px; }
+
+/* Steps */
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 2rem 0;
+}
+
+.step {
+  background: transparent;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  border-left: 2px solid transparent;
+  padding: 1.25rem 0 1.25rem 12px;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  transition: all 0.25s;
+}
+.step:first-child {
+  border-top: 1px solid rgba(255,255,255,0.04);
+}
+.step:hover {
+  padding-left: 16px;
+  background: rgba(0, 212, 170, 0.015);
+  border-left-color: var(--accent);
+}
+
+.step-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent);
+  min-width: 28px; height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(0, 212, 170, 0.06);
+  border: 1px solid rgba(0, 212, 170, 0.1);
+  border-radius: 8px;
+  box-shadow: 0 0 8px rgba(0, 212, 170, 0.04);
+}
+
+.step:nth-child(1) .step-num { opacity: 0.6; }
+.step:nth-child(2) .step-num { opacity: 0.7; }
+.step:nth-child(3) .step-num { opacity: 0.8; }
+.step:nth-child(4) .step-num { opacity: 0.9; }
+.step:nth-child(5) .step-num { opacity: 1; }
+
+.step-content h4 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.step-content p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* Mistake cards */
+.mistakes-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin: 2rem 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  background: var(--surface-1);
+}
+
+@media (min-width: 640px) {
+  .mistakes-grid { grid-template-columns: 1fr 1fr; }
+}
+
+.mistake-card {
+  background: linear-gradient(135deg, #fbf3e3, #f5ead5);
+  padding: 1.25rem;
+  border-bottom: 1px solid var(--border);
+  transition: all 0.25s;
+}
+.mistake-card:nth-child(odd) {
+  border-right: 1px solid var(--border);
+}
+.mistake-card:hover {
+  background: linear-gradient(135deg, #fff8ec, #f7edd9);
+  box-shadow: inset 0 0 16px rgba(184, 134, 11, 0.08);
+}
+
+.mistake-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--red);
+  display: inline-block;
+  margin-bottom: 0.6rem;
+  letter-spacing: 0.1em;
+  background: rgba(255, 59, 59, 0.06);
+  border: 1px solid rgba(255, 59, 59, 0.12);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.mistake-card h4 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.mistake-card p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.mistake-fix {
+  margin-top: 0.75rem;
+  padding: 0.5rem 0.6rem;
+  border-top: none;
+  font-size: 0.75rem;
+  color: var(--green);
+  font-family: 'JetBrains Mono', monospace;
+  background: var(--green-dim);
+  border: 1px solid rgba(45,122,58,0.24);
+  border-radius: 4px;
+}
+
+/* Trade examples */
+.trade-example {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 2rem 0;
+  position: relative;
+  box-shadow: var(--shadow-md);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.trade-example:hover {
+  border-color: rgba(184, 134, 11, 0.35);
+  box-shadow: var(--shadow-md);
+}
+
+.trade-example::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 5%, rgba(184,134,11,0.12) 30%, var(--accent) 50%, rgba(184,134,11,0.12) 70%, transparent 95%);
+  opacity: 0.45;
+  z-index: 1;
+}
+
+.trade-header {
+  padding: 0.95rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-elevated);
+}
+
+.trade-head-left {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.trade-type {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 3px;
+  border: 1px solid transparent;
+}
+.trade-type.long { color: var(--green); background: var(--green-dim); border-color: rgba(45,122,58,0.25); }
+.trade-type.short { color: var(--red); background: var(--red-dim); border-color: rgba(192,57,43,0.28); }
+
+.trade-pair {
+  font-weight: 700;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+}
+
+.trade-timeframe {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.trade-body {
+  padding: 1.15rem 1.25rem 1.25rem;
+}
+
+.trade-summary {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.95rem;
+}
+
+.trade-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(240px, 1fr);
+  gap: 12px;
+}
+
+.trade-chart-shell {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface-1);
+  padding: 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.trade-chart-media {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #efefef;
+  box-shadow:
+    inset 0 0 0 1px rgba(120, 80, 30, 0.08),
+    0 2px 8px rgba(80,50,20,0.12);
+}
+
+.trade-real-shot {
+  display: none;
+  width: 100%;
+  height: auto;
+  position: relative;
+  z-index: 1;
+  filter: none;
+}
+
+#trade1Chart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.trade-chart-shell.has-real #trade1Chart { display: none; }
+.trade-chart-shell.has-real .trade-real-shot { display: block; }
+
+.trade-chart-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.trade-shot-chip {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  background: #f4ead5;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 4px 8px;
+}
+
+.trade-shot-chip.alert {
+  color: var(--red);
+  border-color: rgba(192,57,43,0.25);
+  background: var(--red-dim);
+}
+
+.trade-chart-shell.has-real .trade-chart-footnote {
+  color: var(--text-muted);
+}
+
+.trade-chart-footnote {
+  margin-top: 0.55rem;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.04em;
+}
+
+.trade-plan {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface-1);
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+.trade-plan-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+}
+
+.trade-plan-list {
+  display: grid;
+  gap: 7px;
+}
+
+.trade-plan-item {
+  background: linear-gradient(135deg, #fcf6e8, #f6ecda);
+  border: 1px solid #decba8;
+  border-radius: 4px;
+  padding: 0.52rem 0.58rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  box-shadow: 0 1px 2px rgba(80,50,20,0.08);
+  transition: background 0.2s, border-color 0.2s;
+}
+.trade-plan-item:hover {
+  background: linear-gradient(135deg, #fff8ec, #f7eeda);
+  border-color: #d2b98c;
+}
+
+.trade-plan-item span {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.trade-plan-item strong {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--text-primary);
+}
+
+.trade-plan-item .green { color: var(--green); }
+.trade-plan-item .green-bright {
+  color: #11b34f;
+  font-weight: 700;
+}
+.trade-plan-item .red { color: var(--red); }
+.trade-plan-item .accent { color: var(--accent); }
+.trade-plan-item .orange { color: var(--orange); }
+
+.trade-plan-hint {
+  margin-top: 2px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+/* Divider */
+.divider {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 5%, rgba(255,255,255,0.06) 30%, rgba(0,212,170,0.12) 50%, rgba(255,255,255,0.06) 70%, transparent 95%);
+  position: relative;
+}
+.divider::after {
+  content: '';
+  position: absolute;
+  top: -8px; left: 20%;
+  width: 60%; height: 16px;
+  background: radial-gradient(ellipse, rgba(0,212,170,0.03) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  border-top: 1px solid #b89a66;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background:
+    linear-gradient(180deg, #e7d5b2, #dbc399),
+    repeating-linear-gradient(90deg, rgba(130,95,45,0.05) 0px, transparent 1px, transparent 5px);
+  position: relative;
+  box-shadow: inset 0 8px 18px rgba(255,255,255,0.25);
+}
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(184,134,11,0.35), transparent);
+}
+
+.footer-brand {
+  font-family: 'Caveat', cursive;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer p {
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+
+@media (max-width: 980px) {
+  .trade-grid { grid-template-columns: 1fr; }
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .section { padding: 3rem 1.25rem; }
+  .chart-container { padding: 1rem; }
+  .chart-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .trade-grid { grid-template-columns: 1fr; }
+  .trade-plan-item strong { font-size: 0.75rem; }
+  .step { flex-direction: column; }
+  .nav-brand { display: none; }
+  .hero-mascot-engrave {
+    width: 132px;
+    height: 94px;
+    margin-bottom: 1.2rem;
+  }
+  .whale-mascot { width: 72px; height: 72px; }
+
+  #examples.section {
+    padding-left: 0.7rem;
+    padding-right: 0.7rem;
+  }
+  #examples .trade-header {
+    padding: 0.72rem 0.78rem;
+  }
+  #examples .trade-body {
+    padding: 0.78rem;
+  }
+  #examples .trade-chart-shell {
+    padding: 0.45rem;
+  }
+  #examples .trade-chart-media {
+    border-radius: 4px;
+  }
+  #examples .trade-plan {
+    max-width: 100%;
+    justify-self: stretch;
+  }
+}
+
+/* Key point */
+.key-point {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin: 1rem 0;
+  padding: 0.75rem 0;
+}
+.key-point-icon {
+  width: 24px;
+  min-width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-family: 'JetBrains Mono', monospace;
+  background: rgba(0, 212, 170, 0.06);
+  border: 1px solid rgba(0, 212, 170, 0.1);
+  border-radius: 6px;
+  box-shadow: 0 0 8px rgba(0, 212, 170, 0.04);
+}
+.key-point p { margin: 0; }
+
+/* Summary box */
+.summary-box {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: 6px;
+  padding: 2rem;
+  margin: 2rem 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+.summary-box::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 400px; height: 200px;
+  background: radial-gradient(ellipse, var(--accent-glow-8) 0%, transparent 70%);
+  pointer-events: none;
+}
+.summary-box::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%; height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(184,134,11,0.28), transparent);
+  opacity: 0.7;
+}
+.summary-box h3 {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+  font-weight: 700;
+  position: relative;
+}
+.summary-box p {
+  text-align: center;
+  max-width: 500px;
+  margin: 0 auto;
+  position: relative;
+  color: var(--text-secondary);
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <!-- Whale Mascot SVG -->
+  <div class="hero-mascot-engrave" aria-hidden="true">
+    <svg class="whale-mascot" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M60 19 Q58 14 56 17 Q54 12 52 16" stroke="#9f8462" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M60 19 Q62 14 64 17 Q66 12 68 16" stroke="#9f8462" stroke-width="1.4" stroke-linecap="round"/>
+      <ellipse cx="60" cy="61" rx="31" ry="24" fill="#c9b08a" stroke="#8e6f4d" stroke-width="2"/>
+      <ellipse cx="60" cy="66" rx="18" ry="12" fill="none" stroke="#a48663" stroke-width="1.2"/>
+      <circle cx="50" cy="57" r="4.2" fill="#d8c3a1" stroke="#8e6f4d" stroke-width="1.5"/>
+      <circle cx="70" cy="57" r="4.2" fill="#d8c3a1" stroke="#8e6f4d" stroke-width="1.5"/>
+      <circle cx="51.2" cy="56.2" r="1.15" fill="#8e6f4d"/>
+      <circle cx="71.2" cy="56.2" r="1.15" fill="#8e6f4d"/>
+      <path d="M53 69 Q60 75 67 69" stroke="#8e6f4d" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M30 58 Q24 52 26 45 Q31 51 34 55" fill="#c9b08a" stroke="#8e6f4d" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M90 58 Q96 52 94 45 Q89 51 86 55" fill="#c9b08a" stroke="#8e6f4d" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M60 85 Q55 94 44 98 Q53 91 56 84" fill="#c9b08a" stroke="#8e6f4d" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M60 85 Q65 94 76 98 Q67 91 64 84" fill="#c9b08a" stroke="#8e6f4d" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M56 41 Q60 32 64 41" fill="#c9b08a" stroke="#8e6f4d" stroke-width="1.8" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <div class="hero-badge">КриптоКит — бесплатный гайд</div>
+  <h1>Зоны Поддержки<br>и <span>Сопротивления</span></h1>
+  <p class="hero-sub">Пошаговый гайд: от теории до реальных сделок. Научись находить уровни, от которых цена отскакивает — и торговать от них с точным входом.</p>
+  <div class="hero-chart">
+    <canvas id="heroCanvas" width="700" height="220"></canvas>
+  </div>
+  <div class="scroll-indicator">
+    ЛИСТАЙ
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+  </div>
+</section>
+
+<!-- ===== NAV ===== -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <svg class="whale-mascot-small" viewBox="0 0 120 120" fill="none">
+        <ellipse cx="60" cy="58" rx="36" ry="28" fill="#000" stroke="#00d4aa" stroke-width="2.5"/>
+        <circle cx="44" cy="50" r="4" fill="#00d4aa"/>
+        <circle cx="76" cy="50" r="4" fill="#00d4aa"/>
+        <path d="M52 64 Q60 72 68 64" stroke="#00d4aa" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <path d="M56 30 Q60 18 64 30" fill="#000" stroke="#00d4aa" stroke-width="2.5"/>
+      </svg>
+      <span class="nav-brand-text">КриптоКит</span>
+    </div>
+    <a href="#theory">Теория</a>
+    <a href="#how-to">Как находить</a>
+    <a href="#examples">Примеры</a>
+    <a href="#mistakes">Ошибки</a>
+    <a href="#summary">Итог</a>
+  </div>
+</nav>
+
+<!-- ===== SECTION 1: THEORY ===== -->
+<section class="section" id="theory">
+  <div class="section-label">01 — Теория</div>
+  <h2>Что такое зоны поддержки и сопротивления?</h2>
+
+  <p>Представь, что цена — это мяч, а зоны — это пол и потолок. <strong>Поддержка</strong> — это «пол», от которого цена отскакивает вверх. <strong>Сопротивление</strong> — это «потолок», от которого цена откатывает вниз.</p>
+
+  <p>Но почему цена вообще реагирует на эти уровни? Всё просто — за каждой зоной стоят реальные деньги. Это скопления ордеров крупных игроков: банков, фондов, маркет-мейкеров. Когда цена подходит к такому скоплению — она встречает сопротивление или находит поддержку.</p>
+
+  <div class="chart-container">
+    <div class="chart-header">
+      <span class="chart-title">BTC/USDT — Зоны на графике</span>
+      <div class="chart-legend">
+        <div class="legend-item"><div class="legend-dot" style="background: var(--support)"></div> Поддержка</div>
+        <div class="legend-item"><div class="legend-dot" style="background: var(--resistance)"></div> Сопротивление</div>
+      </div>
+    </div>
+    <canvas id="theoryChart" width="800" height="300"></canvas>
+  </div>
+
+  <div class="highlight-box">
+    <strong>Зона ≠ линия.</strong> Новички рисуют тонкие линии, но в реальности поддержка и сопротивление — это именно зоны, диапазоны цен. Цена может зайти в зону на несколько пунктов, забрать ликвидность — и только потом развернуться.
+  </div>
+
+  <p>Зоны работают, потому что <strong>трейдеры запоминают уровни</strong>. Если цена уже один раз отскочила от $60,000 — тысячи трейдеров поставят ордера на покупку, когда цена снова подойдёт к этому уровню. Это самоисполняющееся пророчество.</p>
+
+  <div class="key-point">
+    <div class="key-point-icon">></div>
+    <p><strong>Чем больше касаний зоны — тем она сильнее.</strong> Два-три отскока от уровня = сильная зона, на которую стоит обратить внимание.</p>
+  </div>
+  <div class="key-point">
+    <div class="key-point-icon">></div>
+    <p><strong>Чем старше таймфрейм — тем значимее зона.</strong> Уровень на дневном графике (D1) намного мощнее, чем на пятиминутке (M5).</p>
+  </div>
+  <div class="key-point">
+    <div class="key-point-icon">></div>
+    <p><strong>Пробитая поддержка становится сопротивлением — и наоборот.</strong> Это один из самых надёжных паттернов на рынке.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ===== SECTION 2: HOW TO FIND ===== -->
+<section class="section" id="how-to">
+  <div class="section-label">02 — Практика</div>
+  <h2>Как находить зоны на графике</h2>
+
+  <p>Забудь сложные индикаторы. Для определения зон тебе нужны только <strong>свечи и твои глаза</strong>. Вот пошаговый алгоритм:</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-content">
+        <h4>Открой старший таймфрейм (D1 или H4)</h4>
+        <p>Отдали график и посмотри на общую картину. Зоны со старших ТФ — самые надёжные. Начни с дневки, чтобы увидеть ключевые уровни.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-content">
+        <h4>Найди места, где цена разворачивалась</h4>
+        <p>Ищи «пики» и «впадины» — точки, где цена меняла направление. Если видишь 2+ разворота на одном уровне — это зона. Обрати внимание на длинные тени свечей — они показывают, где был отказ.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-content">
+        <h4>Рисуй зону, а не линию</h4>
+        <p>Выдели прямоугольник от хвоста свечи до её тела. Это и есть твоя зона. Ширина зоны может быть 0.5–2% от цены — и это нормально.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-content">
+        <h4>Проверь силу зоны</h4>
+        <p>Чем больше касаний, тем сильнее зона. Также обрати внимание на объём — если при подходе к зоне объём растёт, значит крупный игрок здесь активен.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">05</div>
+      <div class="step-content">
+        <h4>Спустись на рабочий ТФ для входа</h4>
+        <p>Нашел зону на D1? Тогда спускайся на более низкие таймфреймы для того чтобы определить точнее где входить.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-container">
+    <div class="chart-header">
+      <span class="chart-title">Пошаговый пример — ETH/USDT H4</span>
+    </div>
+    <canvas id="howToChart" width="800" height="320"></canvas>
+  </div>
+
+  <div class="highlight-box">
+    <strong>Лайфхак:</strong> Если сомневаешься, зона это или нет — спроси себя: «Стал бы я здесь ставить ордер?» Если нет — зона слабая. Лучше пропустить сомнительный уровень, чем торговать от него.
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ===== SECTION 3: EXAMPLES ===== -->
+<section class="section" id="examples">
+  <div class="section-label">03 — Пример из рынка</div>
+  <h2>Почему 5-й тест часто ломает зону</h2>
+
+  <p>Ниже показательный кейс: поддержка держала цену четыре раза, но на пятом тесте не устояла. Это типичный сигнал, что уровень ослаб и вероятность пробоя растет.</p>
+
+  <div class="trade-example">
+    <div class="trade-header">
+      <div class="trade-head-left">
+        <span class="trade-pair">BTC/USDT</span>
+        <span class="trade-timeframe">H1 реальный кейс</span>
+      </div>
+      <span class="trade-type short">РИСК ПРОБОЯ</span>
+    </div>
+    <div class="trade-body">
+      <p class="trade-summary">Зона <strong style="color: var(--text-primary)">$84,000-$85,800</strong> выдержала первый, второй, третий и четвертый тест. На пятом тесте покупателей уже не хватило: уровень пробили, и цена ускорилась вниз.</p>
+
+      <div class="trade-grid">
+        <div class="trade-chart-shell">
+          <div class="trade-chart-media">
+            <img
+              id="trade1RealShot"
+              class="trade-real-shot"
+              src="assets/market-case-5th-test-white.png?v=20260216w"
+              alt="Реальный пример: зона поддержки $84,000-$85,800 и пробой на пятом тесте"
+              loading="eager"
+              decoding="async"
+            >
+            <canvas id="trade1Chart" width="800" height="280"></canvas>
+          </div>
+          <div class="trade-chart-meta">
+            <span class="trade-shot-chip">реальный скрин</span>
+            <span class="trade-shot-chip alert">5-й тест зоны: пробой</span>
+          </div>
+          <div class="trade-chart-footnote">Идея: чем больше повторных тестов одной зоны, тем выше риск, что следующий тест станет пробойным.</div>
+        </div>
+
+        <aside class="trade-plan">
+          <div class="trade-plan-title">Что мы видим на графике</div>
+          <div class="trade-plan-list">
+            <div class="trade-plan-item"><span>1-й тест</span><strong class="green">Сильный отскок</strong></div>
+            <div class="trade-plan-item"><span>2-й тест</span><strong class="green-bright">Отскок еще сильнее</strong></div>
+            <div class="trade-plan-item"><span>3-й тест</span><strong class="accent">Сила покупателей падает</strong></div>
+            <div class="trade-plan-item"><span>4-й тест</span><strong class="orange">Отскок короткий</strong></div>
+            <div class="trade-plan-item"><span>5-й тест</span><strong class="red">Зону пробили</strong></div>
+          </div>
+          <div class="trade-plan-hint"><strong style="color: var(--orange);">Вывод:</strong> после 3-4 касаний зоны входить без подтверждения опасно. Нужен четкий сигнал разворота, иначе вероятнее получить пробой и продолжение движения вниз.</div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight-box warning">
+    <strong>Практическое правило:</strong> я редко захожу от одной зоны больше двух раз.
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ===== SECTION 4: MISTAKES ===== -->
+<section class="section" id="mistakes">
+  <div class="section-label">04 — Частые ошибки</div>
+  <h2>Что мешает новичкам торговать от уровней</h2>
+
+  <p>90% начинающих трейдеров совершают одни и те же ошибки при работе с зонами. Вот топ-6 ошибок и как их избежать:</p>
+
+  <div class="mistakes-grid">
+    <div class="mistake-card">
+      <div class="mistake-num">#1</div>
+      <h4>Рисуют линию вместо зоны</h4>
+      <p>Тонкая линия = стоп будет выбит тенью свечи. Цена не разворачивается пиксель-в-пиксель.</p>
+      <div class="mistake-fix">Рисуй зону шириной 0.5-2% от цены</div>
+    </div>
+    <div class="mistake-card">
+      <div class="mistake-num">#2</div>
+      <h4>Ищут зоны на мелких ТФ</h4>
+      <p>Зона на M1 или M5 — это шум. Она будет пробита одной свечой на старшем таймфрейме.</p>
+      <div class="mistake-fix">Начинай с D1 или H4, спускайся для входа</div>
+    </div>
+    <div class="mistake-card">
+      <div class="mistake-num">#3</div>
+      <h4>Входят без подтверждения</h4>
+      <p>Цена коснулась зоны — и трейдер сразу покупает. А она пробивает зону и идёт дальше.</p>
+      <div class="mistake-fix">Используй дополнительные индикаторы для лучшего ТВХ</div>
+    </div>
+    <div class="mistake-card">
+      <div class="mistake-num">#4</div>
+      <h4>Рисуют слишком много зон</h4>
+      <p>Весь график в линиях — непонятно, какая зона важная. Информационный перегруз.</p>
+      <div class="mistake-fix">Оставляй 3-5 ключевых зон на графике</div>
+    </div>
+    <div class="mistake-card">
+      <div class="mistake-num">#5</div>
+      <h4>Игнорируют смену ролей</h4>
+      <p>Забывают, что пробитая поддержка становится сопротивлением. Продолжают покупать от пробитого уровня.</p>
+      <div class="mistake-fix">Следи за ретестом пробитой зоны</div>
+    </div>
+    <div class="mistake-card">
+      <div class="mistake-num">#6</div>
+      <h4>Не ставят стоп за зону</h4>
+      <p>Стоп стоит на краю зоны — и цена просто забирает ликвидность тенью. Классика.</p>
+      <div class="mistake-fix">Ставь стоп за зону + запас 0.5-1%</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ===== SECTION 5: SUMMARY ===== -->
+<section class="section" id="summary">
+  <div class="section-label">05 — Итог</div>
+  <h2>Чек-лист перед сделкой</h2>
+
+  <p>Перед каждым входом в сделку от зоны — пройдись по этому чек-листу:</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">+</div>
+      <div class="step-content">
+        <h4>Зона найдена на старшем ТФ (D1 / H4)</h4>
+        <p>Не торгуй от уровней с мелких таймфреймов — они ненадёжны.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">+</div>
+      <div class="step-content">
+        <h4>Минимум 2 касания в истории</h4>
+        <p>Одно касание — не зона, а случайность. Два и более — закономерность.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">+</div>
+      <div class="step-content">
+        <h4>Стоп стоит ЗА зоной с запасом</h4>
+        <p>Не на краю зоны, а за ней. Дай цене подышать внутри зоны.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="summary-box">
+    <h3>Главное, что нужно запомнить</h3>
+    <p style="color: var(--text-secondary);">Зоны поддержки и сопротивления — это фундамент технического анализа. Освой их — и у тебя будет рабочий инструмент для входа в сделки с чётким планом и контролем риска.</p>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <svg class="whale-mascot-footer" viewBox="0 0 120 120" fill="none">
+    <ellipse cx="60" cy="58" rx="36" ry="28" fill="#000" stroke="#00d4aa" stroke-width="2.5"/>
+    <circle cx="44" cy="50" r="4" fill="#00d4aa"/>
+    <circle cx="76" cy="50" r="4" fill="#00d4aa"/>
+    <path d="M52 64 Q60 72 68 64" stroke="#00d4aa" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+    <path d="M56 30 Q60 18 64 30" fill="#000" stroke="#00d4aa" stroke-width="2.5"/>
+  </svg>
+  <div class="footer-brand">КриптоКит</div>
+  <p>Гайд по поддержке и сопротивлению</p>
+</footer>
+
+<script>
+// ===== SEEDED RANDOM =====
+function createRng(seed) {
+  let s = seed;
+  return function() {
+    s = (s * 16807 + 0) % 2147483647;
+    return (s - 1) / 2147483646;
+  };
+}
+
+// ===== UTILITIES =====
+const C = {
+  bg: '#000000',
+  bgCard: '#0a0a0a',
+  border: '#1a1a1a',
+  green: '#00c853',
+  red: '#ff3b3b',
+  accent: '#00d4aa',
+  resistance: '#ff5252',
+  support: '#00d4aa',
+  textMuted: '#555555',
+  textSec: '#888888',
+};
+
+function drawCandle(ctx, x, o, h, l, c, w, isUp) {
+  const color = isUp ? C.green : C.red;
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(x, h);
+  ctx.lineTo(x, l);
+  ctx.stroke();
+  ctx.fillStyle = color;
+  const top = isUp ? c : o;
+  const bot = isUp ? o : c;
+  ctx.fillRect(x - w/2, top, w, bot - top || 1);
+}
+
+// extraPrices: array of prices that MUST be visible in the chart
+function scaleCandles(canvas, candles, padding, extraPrices) {
+  padding = padding || 40;
+  extraPrices = extraPrices || [];
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  const style = window.getComputedStyle(canvas);
+  const w = rect.width || parseFloat(style.width) || canvas.clientWidth || canvas.offsetWidth;
+  const h = rect.height || parseFloat(style.height) || canvas.clientHeight || canvas.offsetHeight;
+  if (!w || !h) return null;
+
+  const pixelW = Math.max(1, Math.round(w * dpr));
+  const pixelH = Math.max(1, Math.round(h * dpr));
+  if (canvas.width !== pixelW || canvas.height !== pixelH) {
+    canvas.width = pixelW;
+    canvas.height = pixelH;
+  }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const allH = candles.map(c => c.h).concat(extraPrices);
+  const allL = candles.map(c => c.l).concat(extraPrices);
+  let maxP = Math.max(...allH);
+  let minP = Math.min(...allL);
+  if (!Number.isFinite(maxP) || !Number.isFinite(minP)) return null;
+
+  let margin = (maxP - minP) * 0.05;
+  if (!margin) margin = Math.max(Math.abs(maxP) * 0.01, 1);
+  let maxPm = maxP + margin;
+  let minPm = minP - margin;
+  if (maxPm === minPm) {
+    maxPm += 1;
+    minPm -= 1;
+  }
+  const range = maxPm - minPm;
+
+  const toY = (p) => padding + (maxPm - p) / range * (h - padding * 2);
+  const count = Math.max(1, candles.length);
+  const innerW = Math.max(1, w - padding * 2);
+  const candleW = Math.max(3, innerW / count * 0.6);
+  const gap = innerW / count;
+  const toX = (i) => padding + gap * i + gap / 2;
+
+  return { ctx, w, h, toY, toX, candleW, maxP: maxPm, minP: minPm, range, padding, dpr };
+}
+
+function drawZone(ctx, y1, y2, w, color, alpha) {
+  alpha = alpha || 0.08;
+  ctx.fillStyle = color.replace(')', ', ' + alpha + ')').replace('rgb', 'rgba');
+  ctx.fillRect(0, Math.min(y1,y2), w, Math.abs(y2 - y1));
+  ctx.strokeStyle = color.replace(')', ', 0.3)').replace('rgb', 'rgba');
+  ctx.lineWidth = 0.5;
+  ctx.setLineDash([4, 4]);
+  ctx.beginPath();
+  ctx.moveTo(0, y1); ctx.lineTo(w, y1);
+  ctx.moveTo(0, y2); ctx.lineTo(w, y2);
+  ctx.stroke();
+  ctx.setLineDash([]);
+}
+
+function fontSize(w, base) {
+  if (w < 400) return Math.max(8, base - 2);
+  if (w < 600) return Math.max(9, base - 1);
+  return base;
+}
+
+function drawLabel(ctx, text, x, y, color, align, cw) {
+  align = align || 'left';
+  cw = cw || 800;
+  const fs = fontSize(cw, 11);
+  ctx.font = '600 ' + fs + 'px JetBrains Mono, monospace';
+  ctx.fillStyle = color;
+  ctx.textAlign = align;
+  ctx.fillText(text, x, y);
+}
+
+function drawLabelChip(ctx, text, x, y, color, align, cw) {
+  align = align || 'left';
+  cw = cw || 800;
+  const fs = fontSize(cw, 11);
+  const padX = 7;
+  const padY = 3;
+  ctx.font = '600 ' + fs + 'px JetBrains Mono, monospace';
+  const tw = ctx.measureText(text).width;
+  const boxW = tw + padX * 2;
+  const boxH = fs + padY * 2;
+
+  let left = x;
+  if (align === 'right') left = x - boxW;
+  if (align === 'center') left = x - boxW / 2;
+  left = clamp(left, 2, cw - boxW - 2);
+
+  const top = y - fs - padY + 3;
+  ctx.fillStyle = 'rgba(250, 243, 224, 0.94)';
+  ctx.fillRect(left, top, boxW, boxH);
+  ctx.strokeStyle = 'rgba(139, 107, 74, 0.28)';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(left + 0.5, top + 0.5, boxW - 1, boxH - 1);
+
+  ctx.fillStyle = color;
+  ctx.textAlign = 'left';
+  ctx.fillText(text, left + padX, top + fs + 1);
+}
+
+function drawPriceLine(ctx, y, w, label, color, style) {
+  style = style || 'dashed';
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 1;
+  if (style === 'dashed') ctx.setLineDash([5, 4]);
+  else if (style === 'dotted') ctx.setLineDash([2, 3]);
+  else ctx.setLineDash([]);
+  ctx.beginPath();
+  ctx.moveTo(0, y);
+  ctx.lineTo(w, y);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  if (label) {
+    const fs = fontSize(w, 10);
+    ctx.font = '600 ' + fs + 'px JetBrains Mono, monospace';
+    const pad = 4;
+    const tw = ctx.measureText(label).width;
+    ctx.fillStyle = '#0a0a0a';
+    ctx.fillRect(w - tw - pad * 2, y - fs / 2 - pad, tw + pad * 2, fs + pad * 2);
+    ctx.fillStyle = color;
+    ctx.textAlign = 'right';
+    ctx.fillText(label, w - pad, y + fs / 2 - 1);
+  }
+}
+
+function clamp(value, min, max) {
+  return Math.max(min, Math.min(max, value));
+}
+
+function makeCandle(open, close, rng, wickScale, minPrice, maxPrice) {
+  const body = Math.abs(close - open);
+  const wickUp = Math.max(0.25, body * (0.35 + rng() * 0.75) + rng() * wickScale);
+  const wickDown = Math.max(0.25, body * (0.35 + rng() * 0.75) + rng() * wickScale);
+  const high = clamp(Math.max(open, close) + wickUp, minPrice, maxPrice);
+  const low = clamp(Math.min(open, close) - wickDown, minPrice, maxPrice);
+  return { o: open, h: high, l: low, c: close };
+}
+
+function appendSwingCandles(candles, rng, startPrice, count, target, pull, vol, minPrice, maxPrice, wickScale) {
+  let price = startPrice;
+  for (let i = 0; i < count; i++) {
+    const drift = (target - price) * pull;
+    const noise = (rng() - 0.5) * vol;
+    const recoil = i % 4 === 2 ? (rng() - 0.5) * vol * 0.55 : 0;
+    const close = clamp(price + drift + noise + recoil, minPrice, maxPrice);
+    candles.push(makeCandle(price, close, rng, wickScale, minPrice, maxPrice));
+    price = close;
+  }
+  return price;
+}
+
+function drawChartGrid(ctx, w, h, padding, rows, cols) {
+  rows = rows || 4;
+  cols = cols || 8;
+  ctx.strokeStyle = '#121212';
+  ctx.lineWidth = 0.6;
+  for (let i = 1; i <= rows; i++) {
+    const y = padding + (h - padding * 2) * (i / (rows + 1));
+    ctx.beginPath();
+    ctx.moveTo(padding, y);
+    ctx.lineTo(w - padding, y);
+    ctx.stroke();
+  }
+  for (let i = 1; i < cols; i++) {
+    const x = padding + (w - padding * 2) * (i / cols);
+    ctx.beginPath();
+    ctx.moveTo(x, padding);
+    ctx.lineTo(x, h - padding);
+    ctx.stroke();
+  }
+}
+
+function buildLineCandles(prices, rng, wickScale) {
+  const candles = [];
+  for (let i = 0; i < prices.length; i++) {
+    const open = i === 0 ? prices[i] : prices[i - 1];
+    const close = prices[i];
+    const wick = wickScale * (0.35 + rng() * 0.85);
+    candles.push({
+      o: open,
+      h: Math.max(open, close) + wick,
+      l: Math.min(open, close) - wick,
+      c: close
+    });
+  }
+  return candles;
+}
+
+function drawFlowBars(ctx, s, prices, maxHeight) {
+  maxHeight = maxHeight || 22;
+  const baseY = s.h - s.padding + 1;
+  for (let i = 1; i < prices.length; i++) {
+    const diff = prices[i] - prices[i - 1];
+    const strength = Math.min(1, Math.abs(diff) / Math.max(1, s.range * 0.11));
+    const barH = 4 + strength * maxHeight;
+    const barW = Math.max(2, s.candleW * 0.56);
+    const x = s.toX(i) - barW / 2;
+    ctx.fillStyle = diff >= 0 ? 'rgba(0, 200, 130, 0.30)' : 'rgba(255, 70, 70, 0.28)';
+    ctx.fillRect(x, baseY - barH, barW, barH);
+  }
+}
+
+function drawSmoothPath(ctx, points, color, width, glow) {
+  if (!points || points.length < 2) return;
+  ctx.save();
+  if (glow) {
+    ctx.shadowColor = typeof color === 'string' ? color : '#00d4aa';
+    ctx.shadowBlur = 12;
+  }
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width || 2;
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(points[0].x, points[0].y);
+  for (let i = 1; i < points.length - 1; i++) {
+    const xc = (points[i].x + points[i + 1].x) / 2;
+    const yc = (points[i].y + points[i + 1].y) / 2;
+    ctx.quadraticCurveTo(points[i].x, points[i].y, xc, yc);
+  }
+  const last = points[points.length - 1];
+  ctx.lineTo(last.x, last.y);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawPathArea(ctx, points, baseY, topColor, bottomColor) {
+  if (!points || points.length < 2) return;
+  const grad = ctx.createLinearGradient(0, Math.min(points[0].y, baseY), 0, baseY);
+  grad.addColorStop(0, topColor);
+  grad.addColorStop(1, bottomColor);
+  ctx.fillStyle = grad;
+  ctx.beginPath();
+  ctx.moveTo(points[0].x, baseY);
+  points.forEach((p) => ctx.lineTo(p.x, p.y));
+  ctx.lineTo(points[points.length - 1].x, baseY);
+  ctx.closePath();
+  ctx.fill();
+}
+
+function drawEventDot(ctx, x, y, color, text, dx, dy) {
+  const ox = dx || 8;
+  const oy = dy || -12;
+  const fs = 9;
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, 3.2, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.font = '600 ' + fs + 'px JetBrains Mono, monospace';
+  const tw = ctx.measureText(text).width;
+  const pad = 6;
+  let bx = x + ox;
+  let by = y + oy;
+  bx = clamp(bx, pad, ctx.canvas.width - tw - pad);
+  by = clamp(by, fs + 4, ctx.canvas.height - 8);
+  ctx.fillStyle = '#050505';
+  ctx.fillRect(bx - 4, by - fs, tw + 8, fs + 6);
+  ctx.fillStyle = color;
+  ctx.fillText(text, bx, by + 2);
+}
+
+// ===== HERO CHART =====
+function drawHeroChart() {
+  const canvas = document.getElementById('heroCanvas');
+  if (!canvas) return;
+  const rng = createRng(42);
+  const supportLevel = 92;
+  const resistanceLevel = 112;
+  const minPrice = supportLevel - 2.5;
+  const maxPrice = resistanceLevel + 2.5;
+
+  const candles = [];
+  let price = 102;
+  price = appendSwingCandles(candles, rng, price, 12, supportLevel + 1.0, 0.23, 2.9, minPrice, maxPrice, 1.4);
+  price = appendSwingCandles(candles, rng, price, 12, resistanceLevel - 1.1, 0.22, 3.0, minPrice, maxPrice, 1.4);
+  price = appendSwingCandles(candles, rng, price, 12, supportLevel + 1.2, 0.21, 2.8, minPrice, maxPrice, 1.3);
+  appendSwingCandles(candles, rng, price, 14, resistanceLevel - 1.4, 0.18, 2.6, minPrice, maxPrice, 1.2);
+
+  if (candles[23]) {
+    const c = candles[23];
+    c.c = Math.min(c.c, resistanceLevel - 0.5);
+    c.h = clamp(Math.max(c.o, c.c) + 1.8, minPrice, maxPrice);
+  }
+  if (candles[35]) {
+    const c = candles[35];
+    c.c = Math.max(c.c, supportLevel + 0.5);
+    c.l = clamp(Math.min(c.o, c.c) - 1.6, minPrice, maxPrice);
+  }
+
+  const s = scaleCandles(canvas, candles, 25, [supportLevel - 2, resistanceLevel + 2]);
+  if (!s) return;
+  s.ctx.clearRect(0, 0, s.w, s.h);
+  drawChartGrid(s.ctx, s.w, s.h, 20, 3, 7);
+
+  drawZone(s.ctx, s.toY(supportLevel + 1), s.toY(supportLevel - 1), s.w, 'rgb(0, 212, 170)', 0.06);
+  drawZone(s.ctx, s.toY(resistanceLevel + 1), s.toY(resistanceLevel - 1), s.w, 'rgb(255, 82, 82)', 0.06);
+
+  drawLabel(s.ctx, 'СОПРОТИВЛЕНИЕ', s.w - 10, s.toY(resistanceLevel + 1) - 6, C.resistance, 'right', s.w);
+  drawLabel(s.ctx, 'ПОДДЕРЖКА', s.w - 10, s.toY(supportLevel - 1) + 16, C.support, 'right', s.w);
+
+  candles.forEach((c, i) => {
+    drawCandle(s.ctx, s.toX(i), s.toY(c.o), s.toY(c.h), s.toY(c.l), s.toY(c.c), s.candleW, c.c >= c.o);
+  });
+}
+
+// ===== THEORY CHART =====
+function drawTheoryChart() {
+  const canvas = document.getElementById('theoryChart');
+  if (!canvas) return;
+  const rng = createRng(123);
+  const sup = 60500;
+  const res = 67500;
+  const leftPad = 30;
+  const rightPad = 78;
+  const gridRight = rightPad - 8;
+  const minPrice = sup - 900;
+  const maxPrice = res + 900;
+
+  const candles = [];
+  let price = 64600;
+  price = appendSwingCandles(candles, rng, price, 18, sup + 260, 0.12, 900, minPrice, maxPrice, 260);
+  price = appendSwingCandles(candles, rng, price, 14, res - 180, 0.15, 820, minPrice, maxPrice, 240);
+  price = appendSwingCandles(candles, rng, price, 16, sup + 140, 0.14, 780, minPrice, maxPrice, 230);
+  appendSwingCandles(candles, rng, price, 14, res - 320, 0.12, 700, minPrice, maxPrice, 220);
+
+  if (candles[15]) {
+    const c = candles[15];
+    c.l = Math.min(c.l, sup - 140);
+    c.c = clamp(sup + 280 + (rng() - 0.5) * 120, minPrice, maxPrice);
+    c.h = Math.max(c.h, c.c + 140);
+  }
+  if (candles[31]) {
+    const c = candles[31];
+    c.h = Math.max(c.h, res + 170);
+    c.c = clamp(res - 260 + (rng() - 0.5) * 140, minPrice, maxPrice);
+    c.l = Math.min(c.l, c.c - 150);
+  }
+  if (candles[45]) {
+    const c = candles[45];
+    c.l = Math.min(c.l, sup - 90);
+    c.c = clamp(sup + 220 + (rng() - 0.5) * 100, minPrice, maxPrice);
+    c.h = Math.max(c.h, c.c + 120);
+  }
+
+  const s = scaleCandles(canvas, candles, 30, [sup - 600, res + 600]);
+  if (!s) return;
+  s.ctx.clearRect(0, 0, s.w, s.h);
+
+  // Grid lines
+  const gfs = fontSize(s.w, 10);
+  s.ctx.font = gfs + 'px JetBrains Mono, monospace';
+  s.ctx.fillStyle = C.textMuted;
+  s.ctx.textAlign = 'right';
+  for (let p = 59000; p <= 69000; p += 2000) {
+    const y = s.toY(p);
+    if (y > 15 && y < s.h - 15) {
+      s.ctx.fillText('$' + p.toLocaleString(), s.w - 5, y + 3);
+      s.ctx.strokeStyle = '#1a1a1a';
+      s.ctx.lineWidth = 0.5;
+      s.ctx.beginPath();
+      s.ctx.moveTo(leftPad, y);
+      s.ctx.lineTo(s.w - gridRight, y);
+      s.ctx.stroke();
+    }
+  }
+
+  // Zones
+  drawZone(s.ctx, s.toY(res + 400), s.toY(res - 400), s.w, 'rgb(255, 82, 82)', 0.08);
+  drawZone(s.ctx, s.toY(sup + 400), s.toY(sup - 400), s.w, 'rgb(0, 212, 170)', 0.08);
+
+  const count = Math.max(1, candles.length);
+  const plotWidth = Math.max(1, s.w - leftPad - rightPad);
+  const step = plotWidth / count;
+  const candleW = Math.max(3, step * 0.62);
+  const toXCandle = (i) => leftPad + step * i + step / 2;
+
+  candles.forEach((c, i) => {
+    drawCandle(s.ctx, toXCandle(i), s.toY(c.o), s.toY(c.h), s.toY(c.l), s.toY(c.c), candleW, c.c >= c.o);
+  });
+
+  // Bounce arrows at support
+  s.ctx.strokeStyle = C.accent;
+  s.ctx.lineWidth = 1.5;
+  candles.forEach((c, i) => {
+    if (c.l < sup + 300 && c.c > c.o) {
+      const x = toXCandle(i);
+      const y = s.toY(c.l) + 10;
+      s.ctx.beginPath();
+      s.ctx.moveTo(x - 5, y); s.ctx.lineTo(x, y - 7); s.ctx.lineTo(x + 5, y);
+      s.ctx.stroke();
+    }
+  });
+
+  // Rejection arrows at resistance
+  s.ctx.strokeStyle = C.resistance;
+  candles.forEach((c, i) => {
+    if (c.h > res - 300 && c.c < c.o) {
+      const x = toXCandle(i);
+      const y = s.toY(c.h) - 10;
+      s.ctx.beginPath();
+      s.ctx.moveTo(x - 5, y); s.ctx.lineTo(x, y + 7); s.ctx.lineTo(x + 5, y);
+      s.ctx.stroke();
+    }
+  });
+
+  // Draw labels last so candles never overlap the text.
+  drawLabelChip(s.ctx, 'СОПРОТИВЛЕНИЕ ~$67,500', 10, s.toY(res + 400) - 6, C.resistance, 'left', s.w);
+  drawLabelChip(s.ctx, 'ПОДДЕРЖКА ~$60,500', 10, s.toY(sup - 400) + 16, C.support, 'left', s.w);
+}
+
+// ===== HOW TO CHART =====
+function drawHowToChart() {
+  const canvas = document.getElementById('howToChart');
+  if (!canvas) return;
+  const rng = createRng(777);
+  const supLevel = 3120;
+  const resLevel = 3380;
+  const minPrice = supLevel - 60;
+  const maxPrice = resLevel + 60;
+
+  const candles = [];
+  let price = 3300;
+
+  price = appendSwingCandles(candles, rng, price, 12, supLevel + 16, 0.26, 34, minPrice, maxPrice, 16);
+  candles[11] = { o: supLevel + 28, h: supLevel + 74, l: supLevel - 22, c: supLevel + 55 };
+  price = candles[11].c;
+
+  price = appendSwingCandles(candles, rng, price, 18, resLevel - 10, 0.19, 30, minPrice, maxPrice, 14);
+  candles[29] = { o: resLevel - 4, h: resLevel + 32, l: resLevel - 36, c: resLevel - 28 };
+  price = candles[29].c;
+
+  price = appendSwingCandles(candles, rng, price, 10, supLevel + 26, 0.20, 32, minPrice, maxPrice, 14);
+  candles[39] = { o: supLevel + 18, h: supLevel + 42, l: supLevel - 18, c: supLevel + 48 };
+  price = candles[39].c;
+
+  appendSwingCandles(candles, rng, price, 10, 3345, 0.17, 28, minPrice, maxPrice, 12);
+
+  const s = scaleCandles(canvas, candles, 40, [supLevel - 30, resLevel + 30]);
+  if (!s) return;
+  s.ctx.clearRect(0, 0, s.w, s.h);
+  drawChartGrid(s.ctx, s.w, s.h, 35, 4, 10);
+
+  // Zones
+  drawZone(s.ctx, s.toY(supLevel + 20), s.toY(supLevel - 20), s.w, 'rgb(0, 212, 170)', 0.08);
+  drawZone(s.ctx, s.toY(resLevel + 20), s.toY(resLevel - 20), s.w, 'rgb(255, 82, 82)', 0.08);
+
+  // Zone labels — both on the LEFT to avoid overlap with annotations
+  drawLabel(s.ctx, 'СОПРОТИВЛЕНИЕ ~$3,380', 10, s.toY(resLevel + 20) - 6, C.resistance, 'left', s.w);
+  drawLabel(s.ctx, 'ПОДДЕРЖКА ~$3,120', 10, s.toY(supLevel - 20) + 16, C.support, 'left', s.w);
+
+  candles.forEach((c, i) => {
+    drawCandle(s.ctx, s.toX(i), s.toY(c.o), s.toY(c.h), s.toY(c.l), s.toY(c.c), s.candleW, c.c >= c.o);
+  });
+
+  // Annotations
+  const afs = fontSize(s.w, 10);
+  s.ctx.font = 'bold ' + afs + 'px JetBrains Mono, monospace';
+  s.ctx.textAlign = 'center';
+
+  // 1. Reversal
+  s.ctx.fillStyle = C.accent;
+  s.ctx.fillText('1. Разворот', s.toX(11), s.toY(candles[11].l) + 22);
+  s.ctx.strokeStyle = C.accent; s.ctx.lineWidth = 1.5;
+  let ax = s.toX(11), ay = s.toY(candles[11].l) + 10;
+  s.ctx.beginPath(); s.ctx.moveTo(ax-5, ay); s.ctx.lineTo(ax, ay-7); s.ctx.lineTo(ax+5, ay); s.ctx.stroke();
+
+  // 2. Rejection
+  s.ctx.fillStyle = C.resistance;
+  s.ctx.fillText('2. Отбой', s.toX(29), s.toY(candles[29].h) - 14);
+  s.ctx.strokeStyle = C.resistance;
+  ax = s.toX(29); ay = s.toY(candles[29].h) - 8;
+  s.ctx.beginPath(); s.ctx.moveTo(ax-5, ay); s.ctx.lineTo(ax, ay+7); s.ctx.lineTo(ax+5, ay); s.ctx.stroke();
+
+  // 3. Retest — position to the RIGHT of the candle so it doesn't overlap SUPPORT label
+  s.ctx.fillStyle = C.accent;
+  s.ctx.textAlign = 'center';
+  s.ctx.fillText('3. Ретест', s.toX(39), s.toY(candles[39].l) + 22);
+  s.ctx.strokeStyle = C.accent;
+  ax = s.toX(39); ay = s.toY(candles[39].l) + 10;
+  s.ctx.beginPath(); s.ctx.moveTo(ax-5, ay); s.ctx.lineTo(ax, ay-7); s.ctx.lineTo(ax+5, ay); s.ctx.stroke();
+}
+
+// ===== TRADE 1 CHART (BTC LONG) =====
+function drawTrade1Chart() {
+  const canvas = document.getElementById('trade1Chart');
+  if (!canvas) return;
+  const shell = canvas.closest('.trade-chart-shell');
+  if (shell && shell.classList.contains('has-real')) return;
+  const rng = createRng(2401);
+
+  const zoneTop = 85800;
+  const zoneBot = 84000;
+
+  const closes = [
+    97000, 95000, 94000, 92500, 93000, 91500, 90500, 86000, 84800, 86000, 87500, 89000, 90500,
+    90000, 89500, 91000, 93000, 94000, 92000, 90000, 91000, 92500, 93500, 91000, 89000, 88000,
+    87000, 86000, 87200, 86800, 85200, 87000, 88500, 90000, 89000, 88000,
+    89000, 90000, 91000, 93000, 94500, 93500, 92000, 91000, 90500, 90000, 91000, 90500,
+    96000, 97000, 95500, 94800, 94000, 93000, 92000, 88500, 89000, 88000, 86000, 85500, 87000, 88500, 89000, 88000,
+    86500, 85000, 84200, 83000, 78000, 76000, 79000, 77500, 75000
+  ];
+
+  const candles = [];
+  for (let i = 0; i < closes.length; i++) {
+    const open = i === 0 ? closes[0] + 1500 : closes[i - 1];
+    const close = closes[i];
+    const high = Math.max(open, close) + 260 + rng() * 860;
+    const low = Math.min(open, close) - 260 - rng() * 860;
+    candles.push({ o: open, h: high, l: low, c: close });
+  }
+
+  const t1 = 8;
+  const t2 = 30;
+  const t3 = 49;
+  const t4 = 59;
+  const t5 = 66;
+
+  candles[t1].l = Math.min(candles[t1].l, 80600);
+  candles[t2].l = Math.min(candles[t2].l, 83250);
+  candles[t3].l = Math.min(candles[t3].l, 83800);
+  candles[t4].l = Math.min(candles[t4].l, 83600);
+  candles[t5].l = Math.min(candles[t5].l, 82400);
+
+  for (let i = t5 + 1; i < candles.length; i++) {
+    candles[i].h = Math.min(candles[i].h, zoneTop + 250);
+  }
+
+  const s = scaleCandles(canvas, candles, 34, [zoneBot - 1300, zoneTop + 1200]);
+  if (!s) return;
+  s.ctx.clearRect(0, 0, s.w, s.h);
+
+  drawChartGrid(s.ctx, s.w, s.h, 28, 4, 12);
+  drawZone(s.ctx, s.toY(zoneTop), s.toY(zoneBot), s.w, 'rgb(0, 212, 170)', 0.10);
+
+  candles.forEach((c, i) => {
+    drawCandle(s.ctx, s.toX(i), s.toY(c.o), s.toY(c.h), s.toY(c.l), s.toY(c.c), Math.max(3, s.candleW * 0.9), c.c >= c.o);
+  });
+
+  drawLabel(s.ctx, 'ПОДДЕРЖКА $84,000-$85,800', 10, s.toY(zoneTop) - 6, C.support, 'left', s.w);
+  drawLabel(s.ctx, 'ПРОБОЙ НА 5-М ТЕСТЕ', s.w - 10, s.toY(zoneBot) - 8, C.red, 'right', s.w);
+
+  const markTest = (idx, text, color, dx, dy) => {
+    const x = s.toX(idx);
+    const y = s.toY(candles[idx].l) + 10;
+    s.ctx.strokeStyle = color;
+    s.ctx.lineWidth = 1;
+    s.ctx.setLineDash([3, 3]);
+    s.ctx.beginPath();
+    s.ctx.moveTo(x, s.toY(zoneBot) + 2);
+    s.ctx.lineTo(x, y - 8);
+    s.ctx.stroke();
+    s.ctx.setLineDash([]);
+    drawEventDot(s.ctx, x, y, color, text, dx, dy);
+  };
+
+  markTest(t1, 'первый тест', '#e5e5e5', 8, 20);
+  markTest(t2, 'второй тест', '#d0d0d0', -36, 22);
+  markTest(t3, 'третий тест', '#bfbfbf', -34, 24);
+  markTest(t4, 'четвертый тест', '#a8a8a8', -42, 22);
+  markTest(t5, 'пятый тест', C.red, -36, 22);
+
+  const breakStartX = s.toX(t5);
+  const breakEndX = s.toX(candles.length - 1);
+  const breakStartY = s.toY(zoneBot + 80);
+  const breakEndY = s.toY(candles[candles.length - 1].c);
+  s.ctx.strokeStyle = 'rgba(255, 82, 82, 0.7)';
+  s.ctx.lineWidth = 1.4;
+  s.ctx.setLineDash([5, 4]);
+  s.ctx.beginPath();
+  s.ctx.moveTo(breakStartX, breakStartY);
+  s.ctx.lineTo(breakEndX, breakEndY);
+  s.ctx.stroke();
+  s.ctx.setLineDash([]);
+}
+
+// ===== TRADE 2 CHART (ETH SHORT) =====
+function drawTrade2Chart() {
+  const canvas = document.getElementById('trade2Chart');
+  if (!canvas) return;
+  const rng = createRng(1717);
+
+  const entry = 3480;
+  const sl = 3550;
+  const tp = 3270;
+  const resTop = 3520;
+  const resBot = 3450;
+
+  const prices = [
+    3320, 3345, 3368, 3384, 3402, 3420, 3438, 3450, 3465, 3478,
+    3490, 3502, 3510, 3506, 3492, 3478, 3484, 3472, 3450, 3434,
+    3416, 3400, 3385, 3370, 3358, 3342, 3330, 3318, 3308, 3298,
+    3292, 3288, 3282, 3278, 3272
+  ];
+
+  const candles = buildLineCandles(prices, rng, 8);
+  const s = scaleCandles(canvas, candles, 28, [tp - 25, sl + 20, resTop, resBot]);
+  if (!s) return;
+  s.ctx.clearRect(0, 0, s.w, s.h);
+
+  drawChartGrid(s.ctx, s.w, s.h, 24, 4, 10);
+  drawZone(s.ctx, s.toY(resTop), s.toY(resBot), s.w, 'rgb(255, 82, 82)', 0.08);
+  drawFlowBars(s.ctx, s, prices, 18);
+
+  const points = prices.map((price, i) => ({ x: s.toX(i), y: s.toY(price) }));
+  const grad = s.ctx.createLinearGradient(points[0].x, 0, points[points.length - 1].x, 0);
+  grad.addColorStop(0, '#00c853');
+  grad.addColorStop(0.45, '#00d4aa');
+  grad.addColorStop(1, '#ff4b4b');
+
+  drawPathArea(s.ctx, points, s.toY(entry), 'rgba(255, 82, 82, 0.14)', 'rgba(255, 82, 82, 0.01)');
+  drawSmoothPath(s.ctx, points, grad, 2.5, true);
+  drawSmoothPath(s.ctx, points, 'rgba(255, 255, 255, 0.08)', 0.9, false);
+
+  drawPriceLine(s.ctx, s.toY(entry), s.w, '\u0412\u0425\u041e\u0414 $3,480', C.accent, 'dashed');
+  drawPriceLine(s.ctx, s.toY(sl), s.w, '\u0421\u0422\u041e\u041f $3,550', C.red, 'dotted');
+  drawPriceLine(s.ctx, s.toY(tp), s.w, '\u0422\u0415\u0419\u041a $3,270', C.green, 'dotted');
+
+  const trapPoint = points[12];
+  const entryPoint = points[17];
+  const takePoint = points[points.length - 1];
+  drawEventDot(s.ctx, trapPoint.x, trapPoint.y, C.resistance, '\u0441\u0431\u043e\u0440 \u043b\u0438\u043a\u0432\u0438\u0434\u043d\u043e\u0441\u0442\u0438', -74, -10);
+  drawEventDot(s.ctx, entryPoint.x, entryPoint.y, C.accent, '\u0432\u0445\u043e\u0434', 8, -12);
+  drawEventDot(s.ctx, takePoint.x, takePoint.y, C.green, '\u0442\u0435\u0439\u043a', -36, 16);
+
+  s.ctx.strokeStyle = 'rgba(255, 82, 82, 0.38)';
+  s.ctx.setLineDash([4, 4]);
+  s.ctx.beginPath();
+  s.ctx.moveTo(entryPoint.x, entryPoint.y);
+  s.ctx.lineTo(takePoint.x, takePoint.y);
+  s.ctx.stroke();
+  s.ctx.setLineDash([]);
+
+  drawLabel(s.ctx, '\u0421\u041e\u041f\u0420\u041e\u0422\u0418\u0412\u041b\u0415\u041d\u0418\u0415 $3,450-$3,520', 10, s.toY(resTop) - 6, C.resistance, 'left', s.w);
+}
+
+// ===== SCROLL ANIMATIONS =====
+function setupScrollAnimations() {
+  const nav = document.getElementById('nav');
+  const sections = document.querySelectorAll('.section');
+  const navLinks = document.querySelectorAll('.nav a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+  sections.forEach(s => observer.observe(s));
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > window.innerHeight * 0.8) {
+      nav.classList.add('visible');
+    } else {
+      nav.classList.remove('visible');
+    }
+
+    let current = '';
+    sections.forEach(s => {
+      const top = s.offsetTop - 100;
+      if (window.scrollY >= top) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.classList.remove('active');
+      if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+    });
+  });
+}
+
+function setupRealCaseScreenshot() {
+  const shell = document.querySelector('#examples .trade-chart-shell');
+  const image = document.getElementById('trade1RealShot');
+  if (!shell || !image) return;
+
+  const activateRealImage = () => {
+    if (image.naturalWidth > 0) {
+      shell.classList.add('has-real');
+      scheduleChartsDraw();
+    }
+  };
+
+  const activateCanvasFallback = () => {
+    shell.classList.remove('has-real');
+    scheduleChartsDraw();
+  };
+
+  image.addEventListener('load', activateRealImage);
+  image.addEventListener('error', activateCanvasFallback);
+
+  if (image.complete) {
+    if (image.naturalWidth > 0) activateRealImage();
+    else activateCanvasFallback();
+  }
+
+  // Mobile safeguard: if image loading stalls, keep fallback canvas visible.
+  setTimeout(() => {
+    if (!image.naturalWidth) activateCanvasFallback();
+  }, 2200);
+}
+
+// ===== RESIZE HANDLER =====
+function drawAllCharts() {
+  drawHeroChart();
+  drawTheoryChart();
+  drawHowToChart();
+  drawTrade1Chart();
+}
+
+// ===== INIT =====
+let resizeTimer;
+let drawRaf;
+
+function scheduleChartsDraw() {
+  if (drawRaf) cancelAnimationFrame(drawRaf);
+  drawRaf = requestAnimationFrame(() => {
+    drawRaf = null;
+    drawAllCharts();
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  setupRealCaseScreenshot();
+  scheduleChartsDraw();
+  setupScrollAnimations();
+
+  window.addEventListener('load', scheduleChartsDraw, { once: true });
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(scheduleChartsDraw).catch(() => {});
+  }
+
+  if ('ResizeObserver' in window) {
+    const resizeObserver = new ResizeObserver(() => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(scheduleChartsDraw, 120);
+    });
+    document.querySelectorAll('.hero-chart, .chart-container').forEach((el) => resizeObserver.observe(el));
+  }
+});
+
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(scheduleChartsDraw, 200);
+});
+</script>
+</body>
+</html>
